@@ -1,3 +1,15 @@
-## Welcome to the Deep Mutational Scanning wiki in support of efforts initiated by the Ortlund lab.
+## Welcome to the Deep Mutational Scanning Wiki 
 
-This is a collaborative resource for the Ortlund lab. At this point it is a public resource though we may make it private depending on how the project progresses. For now, I'm capturing the details associated with experiments with [ECNet](https://www.nature.com/articles/s41467-021-25976-8) which is "An evolutionary context-integrated deep learning framework for protein engineering". The github for ECNet can be found [here](https://github.com/luoyunan/ECNet)
+This Wiki details information associated with experiments with [ECNet](https://www.nature.com/articles/s41467-021-25976-8) which is "An evolutionary context-integrated deep learning framework for protein engineering". The github for ECNet can be found [here](https://github.com/luoyunan/ECNet). This is a collaborative resource for the Ortlund lab. At this point it is a public resource though we may make it private depending on how the project progresses. This is a regular Wiki in that participating members can edit the pages using Markdown which is the supporting language for Wikis. We may convert the Wiki to another format in the future but this is the simplest way to get started.
+
+## Computational Environment
+
+The examples in the ECNet present as reference architecture for their examples as being:
+
+```
+Python 3.7 
+CUDA 10.1
+Ubuntu 18.04
+Nvidia GeForce TITAN X GPU (12GB RAM)
+Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
+```
