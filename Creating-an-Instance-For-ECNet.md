@@ -25,5 +25,33 @@ This sets things up but you then need to add some info to your .bashrc to make y
 ~/miniconda3/bin/conda init bash
 ```
 
+## Installing Python and ECNet
+
+The ECNet paper requires the use of Python 3.7 though I would imagine 3.9 would be fine also. Whatever the case, it's just as easy to use what they used to verify that things are working. So I did:
+
+```
+conda create -n "myenv" python=3.7
+conda activate myenv"
+```
+
+Next up, it's easy to get ECNet installed. Make sure to do the export as given else your Python execution path won't be able
+to find the ecnet module.
+
+```
+git clone https://github.com/luoyunan/ECNet.git
+cd ECNet
+export PYTHONPATH=$PWD:$PYTHONPATH
+```
+
+## Installing PyTorch and Associated modules
+
+So it's little surprise that ECNet might require PyTorch which requires supporting modules. The instructions are straightforward:
+
+```
+conda install pytorch==1.4.0 cudatoolkit=10.1 -c pytorch
+pip install -r requirements.txt
+```
+
+It's important that both these commands complete without error messages. For whatever reason I pasted the commands in from the website and it didn't realize there was a newline after the first line so it ignored the second. So when I went to run the example, it bombed.
 
 
