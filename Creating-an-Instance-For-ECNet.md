@@ -2,7 +2,9 @@
 
 So here I'll document what I did to get things running. Note, that due to the issues with quotas, experimenting with the P vs G instances, and vacation, this took a while to put together. This is not the only way to do it but this is reasonable for purposes of basic reproducibility and timing. 
 
-So I picked the g3.8xlarge and a Community AMI for Deep Learning. Note that some of the older and cheaper G instances use a Tesla GPU which requires an AMI with that driver. The Amazon Linux 2 AMI with NVIDIA TESLA GPU Driver provides this and it is free. Unfortunately, the experiment did not do well because of the RAM limitations of lesser equipped G instances. 
+So I picked the g3.8xlarge and a Community AMI for Deep Learning. Note that some of the older and cheaper G instances use a Tesla GPU which requires an AMI specific to that driver. In that case, the Amazon Linux 2 AMI with NVIDIA TESLA GPU Driver provides this and it is free. Unfortunately, the DMS experiment did not do well because of the RAM limitations of lesser equipped G instances. 
+
+But on the g3.8xlarge instance I used this AMI [ami-02b9e30e585f05b11](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#ImageDetails:imageId=ami-02b9e30e585f05b11) because it has explicit support for both G and P instances.
 
 ## Accessing The Instance 
 
