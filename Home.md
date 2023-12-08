@@ -32,4 +32,4 @@ g3.8xlarge   32	  244 2.28 USD per Hour
 
 Note that I initially had some problems as AWS now sets quotas limiting vCPUs which is something they did not do previously. So I had to request a quota adjustment for this and it was not smooth. The case managers viewed the request as somehow exceptional which is odd since I was only asking for 32 vCPUS just so I could run the aforementioned g3.8xlarge instance. That took about 10 days to get sorted out. Again, that was odd and I hope it does not represent the new norm as it relates to quotas.
 
-Next Up - [Creating An Instance]() 
+Next Up - [Creating An Instance](https://github.com/steviep42/Deep_Mutational_Scanning/wiki/Creating-an-Instance-For-ECNet) 
