@@ -1,6 +1,13 @@
 ## Actual Data
 
-Alasdair provided some example data which I uploaded to the instance. One of the first things I noticed with the first example was that using 50 EPOCHS instead of 100 EPOCHS did not significantly change the correlation or loss for training and/or test. The default for ECNet is 100 but that can be changed at any time. For purposes of running Alasadair's example I stuck with the defaults and used the given command line. It took about 987 seconds or about 16 minutes.
+Alasdair provided some example data which I uploaded to the instance. One of the first things I noticed with the first example was that using 50 EPOCHS instead of 100 EPOCHS did not significantly change the correlation or loss for training and/or test. The default for ECNet is 100 but that can be changed at any time. 
+
+For purposes of running Alasadair's example I stuck with the defaults and used the given command line. It took about 987 seconds or about 16 minutes. During training, the memory use was quite modest and well under the 244GB of RAM:
+
+```
+   PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  30176 ubuntu    20   0  266.0g   5.6g 520360 R  99.7   2.3   2:14.83 python
+```
 
 ##  Timing
 
