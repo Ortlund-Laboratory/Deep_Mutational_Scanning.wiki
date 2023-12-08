@@ -8,6 +8,33 @@ So I picked the g3.8xlarge and a Community AMI for Deep Learning. Note that some
 
 This is straightforward using standard **ssh** commands in conjunction with a Terminal Window on Linux or OSX. Since I'm using Ubuntu the main user is **ubuntu** which provides you access (via sudo) to do the necessary updates although I didn't really have to install any additional packages (that I can remember). I used **sftp** to transfer up the example data from Alasdair though something like CyberDuck could be used also. Pick whatever you want. 
 
+## Verify NVIDIA Driver Is Installed
+
+You will need to verify that the driver for NVIDIA GPUs is installed and intact. You should NOT have to worry about this as if you pick the right AMI, this is taken care of for you. To make sure things are working well, login and issue the **nvidia-smi** command as follows:
+
+```
+$ nvidia-smi
+
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  Tesla M60           On   | 00000000:00:1D.0 Off |                  352 |
+| N/A   61C    P0   120W / 150W |   1722MiB /  7680MiB |    100%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+|   1  Tesla M60           On   | 00000000:00:1E.0 Off |            725378496 |
+| N/A   23C    P8    15W / 150W |      0MiB /  7680MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+
+```
+
+If you do not see this or, worse, see a message to the effect of "nvidia driver or device not found" then you did something incorrectly.
+
 ## Installing Conda
 
 Installing conda is easy and I chose to use the installer from the website although I could have installed it with apt-get. Do whatever you want. The general MiniConda site is [here](https://docs.conda.io/projects/miniconda/en/latest/). Here is how to install miniconda:
