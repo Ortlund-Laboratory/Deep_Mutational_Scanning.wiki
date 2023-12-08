@@ -84,7 +84,7 @@ Execution Time: 987 seconds
 
 ## Making Predictions
 
-This is where the trouble was happening due likely to the large .tsv file with close to 9 million records. To offset this I put the first 50,000 lines into a file to see what the performance was. I picked this number based on the test cases given on the ECNet github where the example had a .tsv file of around 32,000 rows. The performance was not bad at least in terms of execution time:
+This is where the trouble was happening due likely to the large .tsv file with close to 9 million records. To offset this I put the first 50,000 lines into a file to see what the performance was. The performance was not bad at least in terms of execution time:
 
 ```
 #!/bin/bash
