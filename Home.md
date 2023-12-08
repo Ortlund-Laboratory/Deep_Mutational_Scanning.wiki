@@ -15,4 +15,14 @@ Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
 One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likley due to a large test file (close to a million rows). In reality the transfer of work over to the GPU works pretty well. 
 
-I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation
+I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. I've done this work under my own userid pending a decision from Amazon about a research grant application. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. Correspondingly, the G instances are on average cheaper than the P instances and it turns out that after some experimentation I'm able to experience relative success using the g3.8xlarge instance as it offers a solid combination of GPUs, RAM and CPUs. 
+
+```
+NAME       vCPUS  RAM PRICE
+g3.8xlarge   32	  244 2.28 USD per Hour	
+```
+
+## AWS Quotas
+
+Note that I initially had some problems as AWS now sets quotas limiting vCPUs which is something they did not do previously. So I had to request a quota adjustment for this and it was not smooth. The case managers viewed the request as somehow exceptional which is odd since I was only asking for 32 vCPUS just so I could run the aforementioned g3.8xlarge instance. That took about 10 days to get sorted out. Again, that was odd and I hope it does not represent the new norm as it relates to quotas.
+
