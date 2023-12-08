@@ -1,0 +1,40 @@
+## Vet The Installation
+
+The ECNEt github has a basic test suite which is straightforward to execute. The data can be obtained as follows:
+
+```
+wget https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
+tar xf data.tar.gz
+```
+
+So they provide a command line string to run the first example. I decided to put this into a BASH script called ecnet_verify.bash for purposes of timing to see how long it would take. Here it is:
+```
+#!/bin/bash
+# Start timing
+start_time=$(date +%s)
+
+# Your command
+CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+    --train data/RRM_single.tsv \
+    --fasta data/RRM.fasta \
+    --local_feature data/RRM.braw \
+    --output_dir ./output/RRM_CV \
+    --save_prediction \
+    --n_ensembles 2 \
+    --epochs 100
+
+# End timing
+end_time=$(date +%s)
+duration=$((end_time - start_time))
+
+# Print the duration
+echo "Execution Time: $duration seconds"
+```
+
+To kick this off I do the following which will also make it immune to accidental disconnects from the instance:
+
+```
+cd ECNet # If you aren't there already
+
+$ nohup ./ecnet_verify.bash > output.log 2>&1 &
+```
