@@ -35,8 +35,39 @@ To kick this off I do the following which will also make it immune to accidental
 
 ```
 cd ECNet # If you aren't there already
-
-$ nohup ./ecnet_verify.bash > output.log 2>&1 &
+nohup ./ecnet_verify.bash > output.log 2>&1 &
 ```
 
 This takes about 63 seconds on the instance which is significantly faster than on the reference machine in the paper. On the Github they mentioned "no more than 15 min". This could be the difference in Tesla M60s vs the older Tesla K series. 
+
+## Train on dataset A and test on dataset B
+
+This example is also from the Github. It trains on single-mutant fitness data of RRM ([source](https://rnajournal.cshlp.org/content/19/11/1537.long)), and then predicts for double-mutants. As before I put it into a timing script to see how long it takes. The script is called
+ecnet_trainA_predictB.bash:
+
+```
+#!/bin/bash
+# Start timing
+start_time=$(date +%s)
+
+# Your command
+CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+    --train data/RRM_single.tsv \
+    --fasta data/RRM.fasta \
+    --local_feature data/RRM.braw \
+    --output_dir ./output/RRM_CV \
+    --save_prediction \
+    --n_ensembles 2 \
+    --epochs 100
+
+# End timing
+end_time=$(date +%s)
+duration=$((end_time - start_time))
+
+# Print the duration
+echo "Execution Time: $duration seconds"
+```
+
+
+
+
