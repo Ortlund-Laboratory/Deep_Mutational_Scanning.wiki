@@ -64,10 +64,10 @@ Fri Dec  8 21:16:13 2023
 
 
 ```
-Model: 1/2	Epoch: 100/100	Train loss: 0.2973	Val loss: 0.0231	Val corr: 0.1570	Best corr: 0.1570	
+Model: 1/2	Epoch: 100/100	Train loss: 0.2973	Val loss: 0.0231	Val corr: 0.1570	Best corr: 0.1570
 Testing Model 1: Loss: 0.0261	Test corr: 0.223285
 
-Model: 2/2	Epoch: 100/100	Train loss: 0.4053	Val loss: 0.0637	Val corr: 0.1408	Best corr: 0.1992	
+Model: 2/2	Epoch: 100/100	Train loss: 0.4053	Val loss: 0.0637	Val corr: 0.1408	Best corr: 0.1992
 Testing Model 2: Loss: 0.0355	Test corr: 0.141569
 
 Testing Ensemble Model: Loss: 0.0308	Test corr: 0.185658
