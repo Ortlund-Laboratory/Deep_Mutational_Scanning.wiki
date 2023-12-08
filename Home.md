@@ -4,7 +4,7 @@ This Wiki details information associated with experiments with [ECNet](https://w
 
 ## Computational Environment
 
-The examples in the ECNet present as reference architecture for their examples as being:
+The examples in the ECNet present as reference architecture for their examples as being the following:
 
 ```
 Python 3.7 
@@ -13,3 +13,6 @@ Ubuntu 18.04
 Nvidia GeForce TITAN X GPU (12GB RAM)
 Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
+One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likley due to a large test file (close to a million rows). In reality the transfer of work over to the GPU works pretty well. 
+
+I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation
