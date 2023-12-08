@@ -4,7 +4,7 @@ So here I'll document what I did to get things running. Note, that due to the is
 
 So I picked the g3.8xlarge and a Community AMI for Deep Learning. Note that some of the older and cheaper G instances use a Tesla GPU which requires an AMI specific to that driver. In that case, the Amazon Linux 2 AMI with NVIDIA TESLA GPU Driver provides this and it is free. Unfortunately, the DMS experiment did not do well because of the RAM limitations of lesser equipped G instances. 
 
-But on the g3.8xlarge instance I used the Deep Learning AMI GPU TensorFlow 2.12.0 (Ubuntu 20.04). It's specific id is [ami-02b9e30e585f05b11](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#ImageDetails:imageId=ami-02b9e30e585f05b11). It has explicit support for both G and P instances.
+But on the g3.8xlarge instance I used the Deep Learning AMI GPU TensorFlow 2.12.0 (Ubuntu 20.04). Its specific id is [ami-02b9e30e585f05b11](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#ImageDetails:imageId=ami-02b9e30e585f05b11). It has explicit support for both G and P instances.
 
 ## Accessing The Instance 
 
