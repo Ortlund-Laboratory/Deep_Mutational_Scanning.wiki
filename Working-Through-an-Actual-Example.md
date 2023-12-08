@@ -14,3 +14,62 @@ Testing Model 2: Loss: 0.0272 Test corr: 0.232920
 
 Testing Ensemble Model: Loss: 0.0247 Test corr: 0.272415
 ```
+
+##  Timing
+
+As with previous examples I put everything into a timer script.
+
+```
+#!/bin/bash
+# Start timing
+start_time=$(date +%s)
+
+# Your command
+CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+    --train data/ECNet_ML_formatted_mutation_score_FcgR2b_Titration_single.tsv \
+    --fasta data/Fc_prot.fasta \
+    --split_ratio 0.8 0.1 0.1 \
+    --local_feature data/example.braw \
+    --output_dir ./output/my_params_singles_training \
+    --save_checkpoint \
+    --save_prediction \
+    --n_ensembles 2 \
+    --epochs 100
+
+# End timing
+end_time=$(date +%s)
+duration=$((end_time - start_time))
+
+# Print the duration
+echo "Execution Time: $duration seconds"
+```
+
+Here is the output from **nvidia-smi** after launching the above job
+
+```
+(myenv) ubuntu@ip-172-31-50-200:~/run_ECNet_Input$ nvidia-smi
+Fri Dec  8 21:16:13 2023
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  Tesla M60           On   | 00000000:00:1D.0 Off |                  352 |
+| N/A   51C    P0   125W / 150W |   3660MiB /  7680MiB |    100%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+|   1  Tesla M60           On   | 00000000:00:1E.0 Off |            725378496 |
+| N/A   22C    P8    16W / 150W |      0MiB /  7680MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|    0   N/A  N/A     29938      C   python                           3657MiB |
++-----------------------------------------------------------------------------+
+```
