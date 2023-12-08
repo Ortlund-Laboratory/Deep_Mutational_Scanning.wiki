@@ -38,3 +38,5 @@ cd ECNet # If you aren't there already
 
 $ nohup ./ecnet_verify.bash > output.log 2>&1 &
 ```
+
+This takes about 63 seconds on the instance which is significantly faster than on the reference machine in the paper. On the Github they mentioned "no more than 15 min". This could be the difference in Tesla M60s vs the older Tesla K series. 
