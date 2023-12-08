@@ -10,7 +10,7 @@ This is straightforward using standard **ssh** commands in conjunction with a Te
 
 ## Installing Conda
 
-Installing conda is easy and I chose to use the installer from the website although I could have installed it with apt-get. Do whatever you want. The general MiniConda site is [here](https://docs.conda.io/projects/miniconda/en/latest/). Here is how to install conda:
+Installing conda is easy and I chose to use the installer from the website although I could have installed it with apt-get. Do whatever you want. The general MiniConda site is [here](https://docs.conda.io/projects/miniconda/en/latest/). Here is how to install miniconda:
 
 ```
 mkdir -p ~/miniconda3
