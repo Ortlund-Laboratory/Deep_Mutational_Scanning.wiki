@@ -94,15 +94,13 @@ start_time=$(date +%s)
 
 # Your Python command
 CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
-    --train data/ECNet_ML_formatted_mutation_score_FcgR2b_Titration_single.tsv \
+    --test data/ECNET_prediction.tsv \
     --fasta data/Fc_prot.fasta \
-    --split_ratio 0.8 0.1 0.1 \
     --local_feature data/example.braw \
-    --output_dir ./output/my_params_singles_training \
-    --save_checkpoint \
-    --save_prediction \
     --n_ensembles 2 \
-    --epochs 100
+    --output_dir ./output/my_params_singles_training_predict_all_doubles \
+    --save_prediction \
+    --saved_model_dir ./output/my_params_singles_training
 
 # Record the end time
 end_time=$(date +%s)
@@ -112,3 +110,10 @@ execution_time=$((end_time - start_time))
 echo "Execution time: $execution_time seconds"
 ```
 
+Here is what we get back:
+
+```
+2023-12-08 22:25:47	Testing Ensemble Model: Loss: 0.1937	Test corr: -0.006705
+
+Execution time: 1300 seconds
+```
