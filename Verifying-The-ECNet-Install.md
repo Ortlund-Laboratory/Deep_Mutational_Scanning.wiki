@@ -70,5 +70,4 @@ echo "Execution Time: $duration seconds"
 
 This took 357 seconds.
 
-
-
+Next Up - [Working Through an Actual Example](https://github.com/steviep42/Deep_Mutational_Scanning/wiki/Working-Through-an-Actual-Example)
