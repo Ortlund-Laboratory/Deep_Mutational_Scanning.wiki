@@ -81,4 +81,4 @@ pip install -r requirements.txt
 
 It's important that both these commands complete without error messages. For whatever reason I pasted the commands in from the website and it didn't realize there was a newline after the first line so it ignored the second. So when I went to run the example, it bombed.
 
-
+Next Up - [Verifying the ECNet Install](https://github.com/steviep42/Deep_Mutational_Scanning/wiki/Verifying-The-ECNet-Install)
