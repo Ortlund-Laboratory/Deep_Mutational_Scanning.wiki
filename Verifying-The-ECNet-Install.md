@@ -68,6 +68,7 @@ duration=$((end_time - start_time))
 echo "Execution Time: $duration seconds"
 ```
 
+This took 357 seconds.
 
 
 
