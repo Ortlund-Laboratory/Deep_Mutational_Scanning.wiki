@@ -43,7 +43,7 @@ cd ECNet
 export PYTHONPATH=$PWD:$PYTHONPATH
 ```
 
-## Installing PyTorch and Associated modules
+## Installing PyTorch and Associated Modules
 
 So it's little surprise that ECNet might require PyTorch which requires supporting modules. The instructions are straightforward:
 
