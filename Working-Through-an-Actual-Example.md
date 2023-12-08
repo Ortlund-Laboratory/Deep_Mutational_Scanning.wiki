@@ -11,7 +11,7 @@ For purposes of running Alasadair's example I stuck with the defaults and used t
 
 ##  Timing
 
-As with previous examples I put everything into a timer script.
+As with previous examples I put everything into a timer script called timer1.bash
 
 ```
 #!/bin/bash
@@ -81,3 +81,34 @@ Testing Ensemble Model: Loss: 0.0308	Test corr: 0.185658
 
 Execution Time: 987 seconds
 ```
+
+## Making Predictions
+
+This is where the trouble was happening due likely to the large .tsv file with close to a million records. To offset this I put the first 50,000 lines into a file to see what the performance was. I picked this number based on the test cases given on the ECNet github where the example had a .tsv file of around 32,000 rows. The performance was not bad at least in terms of execution time:
+
+```
+#!/bin/bash
+
+# Record the start time
+start_time=$(date +%s)
+
+# Your Python command
+CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+    --train data/ECNet_ML_formatted_mutation_score_FcgR2b_Titration_single.tsv \
+    --fasta data/Fc_prot.fasta \
+    --split_ratio 0.8 0.1 0.1 \
+    --local_feature data/example.braw \
+    --output_dir ./output/my_params_singles_training \
+    --save_checkpoint \
+    --save_prediction \
+    --n_ensembles 2 \
+    --epochs 100
+
+# Record the end time
+end_time=$(date +%s)
+
+# Calculate and print the execution time
+execution_time=$((end_time - start_time))
+echo "Execution time: $execution_time seconds"
+```
+
