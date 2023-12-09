@@ -118,4 +118,4 @@ Here is what we get back:
 Execution time: 1300 seconds
 ```
 
-From what I can see, there is room to run a number of these in parallel, in effect batching them. 
+From what I can see, there is room to run a number of these in parallel, in effect batching them. I had originally though that the predictions were taking such a long time because the model was not loading but the model actually loads quickly. It's the encoding step that takes such as long time. 
