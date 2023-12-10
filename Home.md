@@ -17,7 +17,7 @@ Ubuntu 18.04
 Nvidia GeForce TITAN X GPU (12GB RAM)
 Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
-One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likley due to a large test file (close to a million rows). In reality the transfer of work over to the GPU works pretty well. 
+One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likley due to a large test file (close to 9 million rows). In reality the transfer of work over to the GPU works pretty well. 
 
 I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. I've done this work under my own userid pending a decision from Amazon about a research grant application. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
 
