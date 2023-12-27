@@ -130,7 +130,7 @@ CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
     --epochs 100
 ```
 
-You will see messages like the following but they are informational. Just let it run. In my case, it took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs:
+You will see messages like the following but they are informational. Just let it run. In my case, it took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes.
 
 ```
 UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
