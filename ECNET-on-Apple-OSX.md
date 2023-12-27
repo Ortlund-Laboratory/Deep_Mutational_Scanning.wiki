@@ -66,5 +66,21 @@ cd ECNet
 export PYTHONPATH=$PWD:$PYTHONPATH
 ```
 
-Now here is some trickery which will be required since the Python in my conda env is 3.9 whereas the ECENT install was vetted on Python 3.7
+Now some trickery which will be required since the Python in my conda env is 3.9 whereas the ECENT install was vetted on Python 3.7. We also do NOT need the cuda libraries since the M series chips do not provide a CUDA / NVIDIA GPU but rather a MPS GPU.
+
+```
+conda install pytorch==1.4.0 cudatoolkit=10.1 -c pytorch
+pip install -r requirements.txt
+```
+
+So this becomes just the following BUT edit the requirements.txt file and comment out the requirement for pytorch==1.4.0
+The following should then work:
+
+```
+pip install -r requirements.txt
+```
+
+## Running the Test Case
+
+The installation repo of ECNET has a test case. 
 
