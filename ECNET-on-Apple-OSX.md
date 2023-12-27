@@ -84,3 +84,32 @@ pip install -r requirements.txt
 
 The installation repo of ECNET has a test case. 
 
+```
+wget https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
+tar xf data.tar.gz
+```
+If you use OSX a lot you will know that the **wget** command isn't there so you need to replace it with **curl**
+
+```
+curl -L -o data.tar.gz https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
+tar xf data.tar.gz
+```
+
+### Fixing Some Problems in Advance
+
+So what's next? Well you want to go into the **ecnet** folder and change all references to **cuda** devices to **mps** devices.
+Just use the "grep" function to help find these references. There aren't many. You can just hard code to "mps" rather than trying to 
+use the given logic in the ecnet distro that tries to figure out if you have a GPU available.
+
+Note also that ecent uses an older version of **numpy** that uses a call like **np.int** which should simply be **int**. You will get a nasty message if you don't change this and the program will terminate. 
+
+## Running the Example For Real
+
+So now you should be good to go. The example given in the ECENT instructions calls for this:
+
+```
+
+```
+
+
+
