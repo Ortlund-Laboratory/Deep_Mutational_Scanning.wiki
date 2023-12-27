@@ -105,10 +105,20 @@ Note also that ecent uses an older version of **numpy** that uses a call like **
 
 ## Running the Example For Real
 
-So now you should be good to go. The example given in the ECENT instructions calls for this:
+So now you should be good to go. The example given in the ECENT instructions calls for the following BUT you don't need to 
+specify the **CUDA_VISIBLE_DEVICES** variable since we aren't using NVIDIA GPUs. If you made the above changes the code will
+run using the Apple supplied GPU.
 
 ```
-
+# Note, you DO NOT need to specify CUDA_VISIBLE_DEVICES so just leave it out
+CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+    --train data/RRM_single.tsv \
+    --fasta data/RRM.fasta \
+    --local_feature data/RRM.braw \
+    --output_dir ./output/RRM_CV \
+    --save_prediction \
+    --n_ensembles 2 \
+    --epochs 100
 ```
 
 
