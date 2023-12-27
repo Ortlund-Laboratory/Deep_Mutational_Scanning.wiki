@@ -2,7 +2,7 @@
 
 While this project will likely not use Apple M1, M2, or M3 chips for any production work, I experimented with ECNET on my Apple M1 setup. Some things to consider are that the M1 provides what is known as an MPS GPU which is short for Metal Performance Shader. The PyTorch home page talks about how to use the M series chips [here](https://pytorch.org/docs/master/notes/mps.html). 
 
-The test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs:
+The test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs which is much smaller in terms of capacity than their test machine. 
 
 ```
 MacBook Pro (13-inch, M1, 2020)
