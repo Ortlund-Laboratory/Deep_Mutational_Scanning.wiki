@@ -60,4 +60,11 @@ print(f'Result: y = {a.item()} + {b.item()} x + {c.item()} x^2 + {d.item()} x^3'
 
 So clone the ECNET repo 
 
+```
+git clone https://github.com/luoyunan/ECNet.git
+cd ECNet
+export PYTHONPATH=$PWD:$PYTHONPATH
+```
+
+Now here is some trickery which will be required since the Python in my conda env is 3.9 whereas the ECENT install was vetted on Python 3.7
 
