@@ -2,6 +2,15 @@
 
 While this project will likely not use Apple M1, M2, or M3 chips for any production work, I experimented with ECNET on my Apple M1 setup. Some things to consider are that the M1 provides what is known as an MPS GPU which is short for Metal Performance Shader. The PyTorch home page talks about how to use the M series chips [here](https://pytorch.org/docs/master/notes/mps.html). 
 
+The test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs:
+
+```
+MacBook Pro (13-inch, M1, 2020)
+Apple M1
+Memory 8GB
+macOS Monterey 12.7.1
+```
+
 The following blog also provides an example on how to [use torch](https://www.fabriziomusacchio.com/blog/2022-11-18-apple_silicon_and_pytorch/
 ) on M1 chips. Now for my interests I used the following to install torch for M series chips. In the past couple of years there has been a lot of different info on how to do this but I had recent success using the "apple" channel when installing torch under conda.
 
@@ -124,14 +133,6 @@ CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
 You will see messages like the following but they are informational. Just let it run. In my case, it took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs:
 
 ```
-MacBook Pro (13-inch, M1, 2020)
-Apple M1
-Memory 8GB
-macOS Monterey 12.7.1
-
-```
 UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
   warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
 ```
-
-
