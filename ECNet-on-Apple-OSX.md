@@ -136,3 +136,5 @@ You will see messages like the following but they are informational. Just let it
 UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
   warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
 ```
+
+For what it's worth you can see how the Apple GPU is responding to the job using the "Activity Monitor" builtin to OSX. Once you have that displayed then use the CMD-4 key sequence to see a popup like the following:
