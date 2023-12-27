@@ -103,7 +103,7 @@ use the given logic in the ecnet distro that tries to figure out if you have a G
 
 Note also that ecent uses an older version of **numpy** that uses a call like **np.int** which should simply be **int**. You will get a nasty message if you don't change this and the program will terminate. 
 
-## Running the Example For Real
+## Running the Test Case For Real
 
 So now you should be good to go. The example given in the ECENT instructions calls for the following BUT you don't need to 
 specify the **CUDA_VISIBLE_DEVICES** variable since we aren't using NVIDIA GPUs. If you made the above changes the code will
@@ -121,5 +121,11 @@ CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
     --epochs 100
 ```
 
+You will see messages like the following but they are informational. Just let it run. 
+
+```
+UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+```
 
 
