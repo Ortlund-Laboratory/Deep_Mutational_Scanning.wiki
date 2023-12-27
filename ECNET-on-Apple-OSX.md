@@ -1,0 +1,63 @@
+## Running on Apple OSX
+
+While this project will likely not use Apple M1, M2, or M3 chips for any production work, I experimented with ECNET on my Apple M1 setup. Some things to consider are that the M1 provides what is known as an MPS GPU which is short for Metal Performance Shader. The PyTorch home page talks about how to use the M series chips [here](https://pytorch.org/docs/master/notes/mps.html). 
+
+The following blog also provides an example on how to [use torch](https://www.fabriziomusacchio.com/blog/2022-11-18-apple_silicon_and_pytorch/
+) on M1 chips. Now for my interests I used the following to install torch for M series chips. In the past couple of years there has been a lot of different info on how to do this but I had recent success using the "apple" channel when installing torch under conda.
+
+```
+conda install -c apple pytorch torchvision torchaudio
+```
+
+This seem to get everything working just fine as it relates to torch. So use something like the following to test it out or just refer to the above blog:
+
+```
+import torch
+import math
+
+dtype = torch.float
+device = torch.device("mps")
+# alternative:
+#device = torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
+
+# create some random input and output data:
+x = torch.linspace(-math.pi, math.pi, 2000, device=device, dtype=dtype)
+y = torch.sin(x)
+
+# randomly initialize weights:
+a = torch.randn((), device=device, dtype=dtype)
+b = torch.randn((), device=device, dtype=dtype)
+c = torch.randn((), device=device, dtype=dtype)
+d = torch.randn((), device=device, dtype=dtype)
+
+learning_rate = 1e-6
+for t in range(2000):
+    # Forward pass: compute predicted y
+    y_pred = a + b * x + c * x ** 2 + d * x ** 3
+
+    # Compute and print loss
+    loss = (y_pred - y).pow(2).sum().item()
+    if t % 100 == 99:
+        print(t, loss)
+
+# Backprop to compute gradients of a, b, c, d with respect to loss
+    grad_y_pred = 2.0 * (y_pred - y)
+    grad_a = grad_y_pred.sum()
+    grad_b = (grad_y_pred * x).sum()
+    grad_c = (grad_y_pred * x ** 2).sum()
+    grad_d = (grad_y_pred * x ** 3).sum()
+
+    # Update weights using gradient descent
+    a -= learning_rate * grad_a
+    b -= learning_rate * grad_b
+    c -= learning_rate * grad_c
+    d -= learning_rate * grad_d
+
+print(f'Result: y = {a.item()} + {b.item()} x + {c.item()} x^2 + {d.item()} x^3')
+```
+
+## Running ECNET
+
+So clone the ECNET repo 
+
+
