@@ -36,9 +36,10 @@ import torch
 import math
 
 dtype = torch.float
-device = torch.device("mps")
-# alternative:
-#device = torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
+#device = torch.device("mps")
+
+# alternative that checks the back end for MPS GPU
+device = torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
 
 # create some random input and output data:
 x = torch.linspace(-math.pi, math.pi, 2000, device=device, dtype=dtype)
