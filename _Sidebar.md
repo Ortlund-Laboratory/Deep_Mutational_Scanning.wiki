@@ -9,5 +9,6 @@
   * [Installing Python and ECNet](Creating-an-Instance-For-ECNet#installing-python-and-ecnet)
   * [Installing PyTorch and Associated Modules](Creating-an-Instance-For-ECNet#installing-pytorch-and-associated-modules)
 * [Verifying The ECNet Install](Verifying-The-ECNet-Install)
+  * [Vet The Installation](Verifying-The-ECNet-Install#vet-the-installation)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
