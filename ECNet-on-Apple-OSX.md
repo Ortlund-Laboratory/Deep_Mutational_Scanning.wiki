@@ -82,7 +82,7 @@ conda install pytorch==1.4.0 cudatoolkit=10.1 -c pytorch
 pip install -r requirements.txt
 ```
 
-So this becomes just the following BUT edit the requirements.txt file and comment out the requirement for pytorch==1.4.0
+So this becomes just the following BUT edit the **requirements.txt** file and comment out the requirement for pytorch==1.4.0
 The following should then work:
 
 ```
@@ -105,6 +105,8 @@ Just use the "grep" function to help find these references. There aren't many. Y
 use the given logic in the ecnet distro that tries to figure out if you have a GPU available.
 
 Note also that ecent uses an older version of **numpy** that uses a call like **np.int** which should simply be **int**. You will get a nasty message if you don't change this and the program will terminate. 
+
+If you want you could check out my changes which I have in [the repository(https://github.com/steviep42/Deep_Mutational_Scanning/tree/main)  associated with this Wiki. 
 
 ## Running the Test Case For Real
 
