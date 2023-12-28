@@ -91,13 +91,7 @@ pip install -r requirements.txt
 
 ## Running the Test Case
 
-The installation repo of ECNET has a test case. 
-
-```
-wget https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
-tar xf data.tar.gz
-```
-If you use OSX a lot you will know that the **wget** command isn't there so you need to replace it with **curl**
+The installation repo of ECNET has a test case but if you use OSX a lot you will know that the **wget** command isn't there so you need to replace it with **curl**
 
 ```
 curl -L -o data.tar.gz https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
@@ -140,3 +134,4 @@ UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You
 For what it's worth you can see how the Apple GPU is responding to the job using the "Activity Monitor" builtin to OSX. Once you have that displayed then use the CMD-4 key sequence to see a popup like the following. Since the GPU is not an NVIDIA GPU then you will not have access to a utility such as **nvidia-smi** command line.
 
 [[https://github.com/steviep42/Deep_Mutational_Scanning/blob/620085864895349f51257f16b41d1538a7eecdc5/images/apple_gpu.png]]
+
