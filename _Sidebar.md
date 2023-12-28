@@ -2,6 +2,7 @@
   * [Computational Environment](Deep_Mutational_Scanning/wiki#computational-environment)
   * [AWS Quota Issues](Deep_Mutational_Scanning/wiki#aws-quotas)
 * [Creating an AWS Instance for ECNet](Creating-an-Instance-For-ECNet)
+  * [Spinning Up The Instance](Creating-an-Instance-For-ECNet#spinning-up-the-instance)
 * [Verifying The ECNet Install](Verifying-The-ECNet-Install)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
