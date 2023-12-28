@@ -103,7 +103,7 @@ pip install -r requirements.txt
 
 ## Running the Test Case
 
-The installation repo of ECNET has a test case but if you use OSX a lot you will know that the **wget** command isn't there so you need to replace it with **curl**
+The installation repo of ECNET has a test case that shows you how to install test data but if you use OSX a lot you will know that the **wget** command isn't available so you need to replace it with **curl**
 
 ```
 curl -L -o data.tar.gz https://www.dropbox.com/s/nkgubuwfwiyy0ze/data.tar.gz
