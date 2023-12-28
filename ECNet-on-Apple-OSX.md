@@ -100,13 +100,13 @@ tar xf data.tar.gz
 
 ### Fixing Some Problems in Advance
 
+If you want you could check out my changes which I have in [the repository](https://github.com/steviep42/Deep_Mutational_Scanning/tree/main)  associated with this Wiki. Below, I describe what I did.
+
 So what's next? Well you want to go into the **ecnet** folder and change all references to **cuda** devices to **mps** devices.
 Just use the "grep" function to help find these references. There aren't many. You can just hard code to "mps" rather than trying to 
 use the given logic in the ecnet distro that tries to figure out if you have a GPU available.
 
 Note also that ecent uses an older version of **numpy** that uses a call like **np.int** which should simply be **int**. You will get a nasty message if you don't change this and the program will terminate. 
-
-If you want you could check out my changes which I have in [the repository](https://github.com/steviep42/Deep_Mutational_Scanning/tree/main)  associated with this Wiki. 
 
 ## Running the Test Case For Real
 
