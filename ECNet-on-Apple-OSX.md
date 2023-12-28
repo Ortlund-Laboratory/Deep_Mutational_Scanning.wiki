@@ -135,5 +135,5 @@ UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You
 
 For what it's worth you can see how the Apple GPU is responding to the job using the "Activity Monitor" builtin to OSX. Once you have that displayed then use the CMD-4 key sequence to see a popup like the following. Since the GPU is not an NVIDIA GPU then you will not have access to a utility such as **nvidia-smi** command line.
 
-[[https://github.com/steviep42/Deep_Mutational_Scanning/blob/620085864895349f51257f16b41d1538a7eecdc5/images/apple_gpu.png]]
+[[https://github.com/steviep42/Deep_Mutational_Scanning/blob/main/images/apple_mps.png]]
 
