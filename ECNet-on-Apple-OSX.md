@@ -1,8 +1,7 @@
 ## Considerations For Apple OSX
 
-While this project will likely not use Apple M series chips for any production work, I experimented with ECNET on my Apple M1 setup. Some things to consider are that the M1 provides what is known as an "MPS" GPU which is short for Metal Performance Shader. The PyTorch home page talks about how to use the M series chips [here](https://pytorch.org/docs/master/notes/mps.html). Checkout this page hosted at Apple which talks about [how to install](https://developer.apple.com/metal/pytorch/) conda for ARM processors
+While this project will likely not use Apple M series chips for any production work, I experimented with ECNET on my Apple M1 setup. Some things to consider are that the M1 provides what is known as an "MPS" GPU which is short for Metal Performance Shader. The PyTorch home page talks about how to use the M series chips [here](https://pytorch.org/docs/master/notes/mps.html). My Mac has the following specs:
 
-The test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs which is much smaller in terms of capacity than their test machine. 
 
 ```
 MacBook Pro (13-inch, M1, 2020)
@@ -11,8 +10,13 @@ Memory 8GB
 macOS Monterey 12.7.1
 ```
 
+Checkout this page hosted at Apple which talks about [how to install](https://developer.apple.com/metal/pytorch/) conda for ARM processors. That said, over the past couple of years there have been a wide variety of blogs, articles and stack overflow answers that provided early and sometimes conflicting guidance on how to get Torch and Keras (which uses Tensorflow under the hood) to work on M-Series Chips. Within the last year things have improved in this regard though there still appears to be more than one way to get it to work. 
+
+In any case, the test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs which is much smaller in terms of capacity than their test machine. 
+
 The following blog also provides an example on how to [use torch](https://www.fabriziomusacchio.com/blog/2022-11-18-apple_silicon_and_pytorch/
 ) on M1 chips. Now for my interests I used the following to install torch for M series chips. In the past couple of years there has been a lot of different info on how to do this but I had recent success using the "apple" channel when installing torch under conda.
+
 
 ```
 conda install -c apple pytorch torchvision torchaudio
