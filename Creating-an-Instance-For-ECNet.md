@@ -59,8 +59,8 @@ This sets things up but you then need to add some info to your .bashrc to make y
 The ECNet paper requires the use of Python 3.7 though I would imagine 3.9 would be fine also. Whatever the case, it's just as easy to use what they used to verify that things are working. So I did:
 
 ```
-conda create -n "myenv" python=3.7
-conda activate myenv"
+conda create -n "py37" python=3.7
+conda activate py37
 ```
 
 Next up, it's easy to get ECNet installed. Make sure to do the export as given else your Python execution path won't be able
