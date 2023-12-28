@@ -5,6 +5,7 @@
   * [Spinning Up The Instance](Creating-an-Instance-For-ECNet#spinning-up-the-instance)
   * [Accessing The Instance](Creating-an-Instance-For-ECNet#accessing-the-instance)
   * [Verify Nvidia Driver is Installed](Creating-an-Instance-For-ECNet#verify-nvidia-driver-is-installed)
+  * [Installing Conda](Creating-an-Instance-For-ECNet#installing-conda)
 * [Verifying The ECNet Install](Verifying-The-ECNet-Install)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
