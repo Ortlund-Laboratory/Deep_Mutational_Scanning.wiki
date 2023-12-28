@@ -126,14 +126,14 @@ python -W "ignore" scripts/run_example.py \
     --epochs 100
 ```
 
-You will see messages like the following but they are informational. Just let it run. In my case, it took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes.
+If you don't choose to suppress warnings then you will see messages like the following but they are informational. Just let it run. In my case, it took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes.
 
 ```
 UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
   warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
 ```
 
-For what it's worth you can see how the Apple GPU is responding to the job using the "Activity Monitor" builtin to OSX. Once you have that displayed then use the CMD-4 key sequence to see a popup like the following. Since the GPU is not an NVIDIA GPU then you will not have access to a utility such as **nvidia-smi** command line.
+For what it's worth you can see how the Apple GPU is responding to the job using the "Activity Monitor" builtin to OSX. Once you have that displayed then use the CMD-4 key sequence to see a popup like the following. Since the GPU is not an NVIDIA GPU then you will not have access to a utility such as **nvidia-smi** command line. The spikes you see are when the model is actively training and running through the 100 epochs. The **encoding** process consumes much less GPU resources.
 
 [[https://github.com/steviep42/Deep_Mutational_Scanning/blob/main/images/apple_mps.png]]
 
