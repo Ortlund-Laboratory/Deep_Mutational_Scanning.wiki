@@ -116,11 +116,11 @@ Note also that ecent uses an older version of **numpy** that uses a call like **
 
 So now you should be good to go. The example given in the ECENT instructions calls for the following BUT you don't need to 
 specify the **CUDA_VISIBLE_DEVICES** variable since we aren't using NVIDIA GPUs. If you made the above changes the code will
-run using the Apple supplied GPU.
+run using the Apple supplied GPU. Also, you can suppress warnings that might emerge from using a soon to be deprecated argument.
 
 ```
 # Note, you DO NOT need to specify CUDA_VISIBLE_DEVICES so just leave it out
-CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
+python -W "ignore" scripts/run_example.py \
     --train data/RRM_single.tsv \
     --fasta data/RRM.fasta \
     --local_feature data/RRM.braw \
