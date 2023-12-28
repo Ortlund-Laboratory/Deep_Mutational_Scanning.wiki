@@ -10,5 +10,6 @@
   * [Installing PyTorch and Associated Modules](Creating-an-Instance-For-ECNet#installing-pytorch-and-associated-modules)
 * [Verifying The ECNet Install](Verifying-The-ECNet-Install)
   * [Vet The Installation](Verifying-The-ECNet-Install#vet-the-installation)
+  * [Train On Dataset A and Test On Dataset B](Verifying-The-ECNet-Install#train-on-dataset-a-and-test-on-dataset-b)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
