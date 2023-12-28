@@ -18,7 +18,18 @@ The following blog also provides an example on how to [use torch](https://www.fa
 conda install -c apple pytorch torchvision torchaudio
 ```
 
-This seem to get everything working just fine as it relates to torch. So use something like the following to test it out or just refer to the above blog:
+This seem to get everything working just fine as it relates to torch. So use something like the following to test it out:
+
+```
+import torch
+
+device = torch.device("mps")
+x = torch.ones(1, device=device)
+print (x)
+
+```
+
+or just refer to the above blog for a more substantial test:
 
 ```
 import torch
