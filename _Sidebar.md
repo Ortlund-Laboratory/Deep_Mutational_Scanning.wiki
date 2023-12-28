@@ -12,4 +12,6 @@
   * [Vet The Installation](Verifying-The-ECNet-Install#vet-the-installation)
   * [Train On Dataset A and Test On Dataset B](Verifying-The-ECNet-Install#train-on-dataset-a-and-test-on-dataset-b)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
+  * [Actual Data](Working-Through-an-Actual-Example#actual-data)
+  * [Timing](Working-Through-an-Actual-Example#Timing)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
