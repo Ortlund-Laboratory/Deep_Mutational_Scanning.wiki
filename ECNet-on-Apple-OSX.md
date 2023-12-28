@@ -106,7 +106,7 @@ use the given logic in the ecnet distro that tries to figure out if you have a G
 
 Note also that ecent uses an older version of **numpy** that uses a call like **np.int** which should simply be **int**. You will get a nasty message if you don't change this and the program will terminate. 
 
-If you want you could check out my changes which I have in [the repository(https://github.com/steviep42/Deep_Mutational_Scanning/tree/main)  associated with this Wiki. 
+If you want you could check out my changes which I have in [the repository](https://github.com/steviep42/Deep_Mutational_Scanning/tree/main)  associated with this Wiki. 
 
 ## Running the Test Case For Real
 
