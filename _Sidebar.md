@@ -4,6 +4,7 @@
 * [Creating an AWS Instance for ECNet](Creating-an-Instance-For-ECNet)
   * [Spinning Up The Instance](Creating-an-Instance-For-ECNet#spinning-up-the-instance)
   * [Accessing The Instance](Creating-an-Instance-For-ECNet#accessing-the-instance)
+  * [Verify Nvidia Driver is Installed](Creating-an-Instance-For-ECNet#verify-nvidia-driver-is-installed)
 * [Verifying The ECNet Install](Verifying-The-ECNet-Install)
 * [Working Through An Actual Example](Working-Through-An-Actual-Example)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
