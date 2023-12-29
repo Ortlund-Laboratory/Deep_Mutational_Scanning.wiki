@@ -12,7 +12,7 @@ macOS Monterey 12.7.1
 
 Checkout this page hosted at Apple which talks about [how to install](https://developer.apple.com/metal/pytorch/) conda for ARM processors. That said, over the past couple of years there have been a wide variety of blogs, articles and stack overflow answers that provided early and sometimes conflicting guidance on how to get Torch and Keras (which uses Tensorflow under the hood) to work on M-Series Chips. Within the last year things have improved in this regard though there still appears to be more than one way to get it to work. 
 
-In any case, the test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. My Apple has the following specs which is much smaller in terms of capacity than their test machine. 
+In any case, the test ECNet example took about 6 minutes to complete which is much faster than the machine the ECNET authors used where it took 12 minutes. 
 
 The following blog also provides an example on how to [use torch](https://www.fabriziomusacchio.com/blog/2022-11-18-apple_silicon_and_pytorch/
 ) on M1 chips. Now for my interests I used the following to install torch for M series chips. In the past couple of years there has been a lot of different info on how to do this but I had recent success using the "apple" channel when installing torch under conda.
