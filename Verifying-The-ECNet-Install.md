@@ -38,7 +38,23 @@ cd ECNet # If you aren't there already
 nohup ./ecnet_verify.bash > output.log 2>&1 &
 ```
 
-This takes about 63 seconds on the instance which is significantly faster than on the reference machine in the paper. On the Github they mentioned "no more than 15 min". This could be the difference in Tesla M60s vs the older Tesla K series. 
+This takes about 63 seconds on the instance which is significantly faster than on the reference machine in the paper. On the Github they mentioned "no more than 15 min". This could be the difference in Tesla M60s vs the older Tesla K series. During the execution you can observe the following in response to the **top** command and the **nvidia-smi** commands
+
+```
+top
+```
+<p align="center">
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_top.png" align="center" height="400" width="400" ></a>
+</p>
+
+```
+nvidia-smi
+```
+
+<p align="center">
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_in_action.png" align="center" height="400" width="400" ></a>
+</p>
+
 
 ## Train on dataset A and test on dataset B
 
