@@ -52,7 +52,7 @@ nvidia-smi
 ```
 
 <p align="center">
- <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_in_action.png" align="center" height="200" width="300" ></a>
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_in_action.png" align="center" height="100" width="500" ></a>
 </p>
 
 
