@@ -1,6 +1,12 @@
 ## Actual Data
 
-Alasdair provided some example data which I uploaded to the instance. One of the first things I noticed with the first example was that using 50 EPOCHS instead of 100 EPOCHS did not significantly change the correlation or loss for training and/or test. The default for ECNet is 100 but that can be changed at any time. 
+Alasdair provided some example data which I uploaded to the instance. Use the command line or a client such as Cyberduck. I chose to upload it using **scp**. Note that you will have to use an appropriate key file. This is just an example command line and will not work in a general case.
+
+```
+scp -i dm5.pem -r ~/Downloads/ECNet/run_ECNet_Input ubuntu@ec9-35-974-108-14.compute-1.amazonaws.com:~/.
+```
+
+One of the first things I noticed with the first example was that using 50 EPOCHS instead of 100 EPOCHS did not significantly change the correlation or loss for training and/or test. The default for ECNet is 100 but that can be changed at any time. 
 
 For purposes of running Alasadair's example I stuck with the defaults and used the given command line. It took about 987 seconds or about 16 minutes. During training, the memory use was quite modest and well under the 244GB of RAM:
 
