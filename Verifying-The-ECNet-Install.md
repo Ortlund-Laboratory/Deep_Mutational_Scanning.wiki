@@ -44,7 +44,7 @@ This takes about 63 seconds on the instance which is significantly faster than o
 top
 ```
 <p align="center">
- <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_top.png" align="center" height="400" width="400" ></a>
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_top.png" align="center" height="200" width="300" ></a>
 </p>
 
 ```
@@ -52,7 +52,7 @@ nvidia-smi
 ```
 
 <p align="center">
- <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_in_action.png" align="center" height="400" width="400" ></a>
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_in_action.png" align="center" height="200" width="300" ></a>
 </p>
 
 
