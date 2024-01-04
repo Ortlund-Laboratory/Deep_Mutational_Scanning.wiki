@@ -8,9 +8,9 @@ But on the g3.8xlarge instance I used the Deep Learning AMI GPU TensorFlow 2.12.
 
 p {
   text-align: center;
-  <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_ami.png" align="center" height="300" width="300" ></a>
-
 }
+
+<a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_ami.png" align="center" height="300" width="300" ></a>
 
 ## Accessing The Instance 
 
