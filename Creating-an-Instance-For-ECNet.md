@@ -6,7 +6,11 @@ So I picked the g3.8xlarge and a Community AMI for Deep Learning. Note that some
 
 But on the g3.8xlarge instance I used the Deep Learning AMI GPU TensorFlow 2.12.0 (Ubuntu 20.04). Its specific id is [ami-02b9e30e585f05b11](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#ImageDetails:imageId=ami-02b9e30e585f05b11). It has explicit support for both G and P instances.
 
-<a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_ami.png" align="center" height="300" width="300" ></a>
+p {
+  text-align: center;
+  <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_ami.png" align="center" height="300" width="300" ></a>
+
+}
 
 ## Accessing The Instance 
 
