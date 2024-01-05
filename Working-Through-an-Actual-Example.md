@@ -3,7 +3,7 @@
 Alasdair provided some example data which I uploaded to the instance. Use the command line or a client such as Cyberduck. I chose to upload it using **scp**. Note that you will have to use an appropriate key file. This is just an example command line and will not work in a general case.
 
 ```
-scp -i dm5.pem -r ~/Downloads/ECNet/run_ECNet_Input ubuntu@ec9-35-974-108-14.compute-1.amazonaws.com:~/.
+scp -i <yourkey>.pem -r ~/Downloads/ECNet/run_ECNet_Input userid@ecX-XX-XXX-XXX-14.compute-1.amazonaws.com:~/.
 ```
 
 One of the first things I noticed with the first example was that using 50 EPOCHS instead of 100 EPOCHS did not significantly change the correlation or loss for training and/or test. The default for ECNet is 100 but that can be changed at any time. 
