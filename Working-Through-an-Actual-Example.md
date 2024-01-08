@@ -88,6 +88,8 @@ Testing Ensemble Model: Loss: 0.0308	Test corr: 0.185658
 Execution Time: 987 seconds
 ```
 
+On the Enterprise1 server this job takes 2087 seconds / 34 minutes
+
 ## Making Predictions
 
 This is where the trouble was happening due likely to the large .tsv file with close to 9 million records. To offset this I put the first 50,000 lines into a file to see what the performance was. The performance was not bad at least in terms of execution time:
