@@ -137,4 +137,4 @@ From what I can see, there is room to run a number of these in parallel, in effe
 
 ## Multiple GPUs
 
-It is possible to omit CUDA_VISIBLE_GPUS and ECNet will use as many as are available which does provide a speed up although at times some of the GPUs won't be heavily used. Even so, in the above case the predictions only took 772/60 = 12 minutes
+It is possible to omit CUDA_VISIBLE_GPUS and ECNet will use as many as are available which does provide a speed up although at times some of the GPUs won't be heavily used. 
