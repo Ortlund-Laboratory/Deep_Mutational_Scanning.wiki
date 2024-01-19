@@ -85,7 +85,7 @@ Testing Model 2: Loss: 0.0355	Test corr: 0.141569
 
 Testing Ensemble Model: Loss: 0.0308	Test corr: 0.185658
 
-Execution Time: 987 seconds
+Execution Time: 1890 seconds
 ```
 
 On the Enterprise1 server this job takes 2087 seconds / 34 minutes
