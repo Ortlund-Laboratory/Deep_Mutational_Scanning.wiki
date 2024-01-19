@@ -17,14 +17,16 @@ For purposes of running Alasadair's example I stuck with the defaults and used t
 
 ##  Timing
 
-As with previous examples I put everything into a timer script called timer1.bash
+I put everything into a timer script called create_model.bash. Note that by using the CUDA_VISIBLE_DEVICES variable that the job will bind to one and only one GPU. If we don't specify it then the job will use all available GPUs. The timings can be different for each scenario. The following presents a timing for when the variable is explicitly set.
 
 ```
 #!/bin/bash
-# Start timing
+
+# Record the start time
 start_time=$(date +%s)
 
-# Your command
+export PYTHONPATH=$PWD:$PYTHONPATH:/home/ubuntu/ECNet
+# Your Python command
 CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
     --train data/ECNet_ML_formatted_mutation_score_FcgR2b_Titration_single.tsv \
     --fasta data/Fc_prot.fasta \
@@ -36,12 +38,12 @@ CUDA_VISIBLE_DEVICES=0 python scripts/run_example.py \
     --n_ensembles 2 \
     --epochs 100
 
-# End timing
+# Record the end time
 end_time=$(date +%s)
-duration=$((end_time - start_time))
 
-# Print the duration
-echo "Execution Time: $duration seconds"
+# Calculate and print the execution time
+execution_time=$((end_time - start_time))
+echo "Execution time: $execution_time seconds"
 ```
 
 Here is the output from **nvidia-smi** after launching the above job
@@ -75,17 +77,16 @@ Fri Dec  8 21:16:13 2023
 ```
 
 
-
 ```
-Model: 1/2	Epoch: 100/100	Train loss: 0.2973	Val loss: 0.0231	Val corr: 0.1570	Best corr: 0.1570
-Testing Model 1: Loss: 0.0261	Test corr: 0.223285
+Epoch: 100/100	Train loss: 0.2964 Val loss: 0.0226 Val corr: 0.1766 Best corr: 0.1766		
+Testing Model 1: Loss: 0.0253	Test corr: 0.253815
 
-Model: 2/2	Epoch: 100/100	Train loss: 0.4053	Val loss: 0.0637	Val corr: 0.1408	Best corr: 0.1992
-Testing Model 2: Loss: 0.0355	Test corr: 0.141569
+Model: 2/2	Epoch: 100/100	Train loss: 0.3963 Val loss: 0.0418 Val corr: 0.1462 Best corr: 0.1971	
+Testing Model 2: Loss: 0.0361	Test corr: 0.132685
 
-Testing Ensemble Model: Loss: 0.0308	Test corr: 0.185658
+Testing Ensemble Model: Loss: 0.0307	Test corr: 0.191005
 
-Execution Time: 1890 seconds
+Execution time: 903 seconds
 ```
 
 On the Enterprise1 server this job takes 2087 seconds / 34 minutes
