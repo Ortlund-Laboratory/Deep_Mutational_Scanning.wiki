@@ -2,7 +2,7 @@
   * [Motivations](Home#motivations)
   * [Computational Environment](Home#computational-environment)
   * [Selected Instance Type](Home#selected-computational-environment)
-  * [AWS Quota Issues](Deep_Mutational_Scanning/wiki#aws-quotas)
+  * [AWS Quota Issues](Home#aws-quotas)
 * [Creating an AWS Instance for ECNet](Creating-an-Instance-For-ECNet)
   * [Spinning Up The Instance](Creating-an-Instance-For-ECNet#spinning-up-the-instance)
   * [Accessing The Instance](Creating-an-Instance-For-ECNet#accessing-the-instance)
