@@ -23,26 +23,16 @@ lot of the work was driven by finding the most economic AWS instance type for th
 
 ### AWS Instance Types - G family
 
-So technically, the "g" instance types in Amazon EC2 are not specifically designed for GPU workloads. The "g" instances are generally used for graphics-intensive applications and are equipped with NVIDIA GRID GPUs, which are intended for graphics rendering rather than general-purpose GPU compute tasks. On the other hand my testing revealed that the g3.8xlarge instance in particular was quite good for the ECNet runs.
-
-| Instance Type  | GPU Type         | Graphics Memory | Number of vCPUs | Memory (GiB) |
-| --------------  | ---------------- | ---------------  | --------------- | ------------ |
-| `g4ad.4xlarge`  | AMD Radeon Pro V520 | 8 GiB GDDR6      | 16              | 64           |
-| `g4ad.8xlarge`  | AMD Radeon Pro V520 | 16 GiB GDDR6     | 32              | 128          |
-| `g4ad.16xlarge` | AMD Radeon Pro V520 | 32 GiB GDDR6     | 64              | 256          |
+So technically, the "g" instance types in Amazon EC2 are not specifically designed for GPU workloads. The "g" instances are generally used for graphics-intensive applications and are equipped with NVIDIA GRID GPUs, which are intended for graphics rendering rather than general-purpose GPU compute tasks. On the other hand my testing revealed that the g3.8xlarge instance in particular was quite good for the ECNet runs. I focused on the g instances with the Tesla GPUS
 
 | Instance Type  | GPU Type                   | Graphics Memory | Number of vCPUs | Memory (GiB) |
 | --------------  | -------------------------- | ---------------  | --------------- | ------------ |
 | `g3.4xlarge`    | NVIDIA Tesla M60            | 8 GiB GDDR5      | 16              | 122          |
 | `g3.8xlarge`    | NVIDIA Tesla M60            | 16 GiB GDDR5     | 32              | 244          |
 | `g3.16xlarge`   | NVIDIA Tesla M60            | 32 GiB GDDR5     | 64              | 488          |
-| `g4ad.4xlarge`  | AMD Radeon Pro V520         | 8 GiB GDDR6      | 16              | 64           |
-| `g4ad.8xlarge`  | AMD Radeon Pro V520         | 16 GiB GDDR6     | 32              | 128          |
-| `g4ad.16xlarge` | AMD Radeon Pro V520         | 32 GiB GDDR6     | 64              | 256          |
 
 
-
-## Computational Environment
+## Selected Computational Environment
 
 The examples in the ECNet present as reference architecture for their examples as being the following:
 
@@ -53,7 +43,7 @@ Ubuntu 18.04
 Nvidia GeForce TITAN X GPU (12GB RAM)
 Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
-One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likley due to a large test file (close to 9 million rows). In reality the transfer of work over to the GPU works pretty well. 
+One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likely due to a large test file (close to 9 million rows). In reality the transfer of work over to the GPU works pretty well. 
 
 I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. I've done this work under my own userid pending a decision from Amazon about a research grant application. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
 
