@@ -6,10 +6,12 @@ This wiki is a collaborative resource for the Ortlund lab. At this point it is a
 
 Use the Navigation Bar to the right for specific sections.
 
-## Summary Points
+## Motivations
 
 What follows is a detailed look at most of the processes I implemented to identify the right environment in which to do the work with ECNet. A
 lot of the work was driven by finding the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. 
+
+### AWS Instance Types - P family
 
 | Instance Type  | GPU Type                | Number of GPUs |
 | --------------  | ----------------------- | -------------- |
@@ -17,6 +19,26 @@ lot of the work was driven by finding the most economic AWS instance type for th
 | `p3.2xlarge`    | NVIDIA V100 Tensor Core  | 1              |
 | `p3.8xlarge`    | NVIDIA V100 Tensor Core  | 4              |
 | `p3.16xlarge`   | NVIDIA V100 Tensor Core  | 8              |
+
+
+### AWS Instance Types - G family
+
+So technically, the "g" instance types in Amazon EC2 are not specifically designed for GPU workloads. The "g" instances are generally used for graphics-intensive applications and are equipped with NVIDIA GRID GPUs, which are intended for graphics rendering rather than general-purpose GPU compute tasks. On the other hand my testing revealed that the g3.8xlarge instance in particular was quite good for the ECNet runs.
+
+| Instance Type  | GPU Type         | Graphics Memory | Number of vCPUs | Memory (GiB) |
+| --------------  | ---------------- | ---------------  | --------------- | ------------ |
+| `g4ad.4xlarge`  | AMD Radeon Pro V520 | 8 GiB GDDR6      | 16              | 64           |
+| `g4ad.8xlarge`  | AMD Radeon Pro V520 | 16 GiB GDDR6     | 32              | 128          |
+| `g4ad.16xlarge` | AMD Radeon Pro V520 | 32 GiB GDDR6     | 64              | 256          |
+
+| Instance Type  | GPU Type                   | Graphics Memory | Number of vCPUs | Memory (GiB) |
+| --------------  | -------------------------- | ---------------  | --------------- | ------------ |
+| `g3.4xlarge`    | NVIDIA Tesla M60            | 8 GiB GDDR5      | 16              | 122          |
+| `g3.8xlarge`    | NVIDIA Tesla M60            | 16 GiB GDDR5     | 32              | 244          |
+| `g3.16xlarge`   | NVIDIA Tesla M60            | 32 GiB GDDR5     | 64              | 488          |
+| `g4ad.4xlarge`  | AMD Radeon Pro V520         | 8 GiB GDDR6      | 16              | 64           |
+| `g4ad.8xlarge`  | AMD Radeon Pro V520         | 16 GiB GDDR6     | 32              | 128          |
+| `g4ad.16xlarge` | AMD Radeon Pro V520         | 32 GiB GDDR6     | 64              | 256          |
 
 
 
