@@ -1,6 +1,7 @@
 * [Home](Home)
   * [Motivations](Deep_Mutational_Scanning/wiki#motivations)
-  * [Computational Environment](Deep_Mutational_Scanning/wiki#computational-environment)
+  * [Computational Environment](computational-environment)
+  * [Selected Instance Type](selected-computational-environment)
   * [AWS Quota Issues](Deep_Mutational_Scanning/wiki#aws-quotas)
 * [Creating an AWS Instance for ECNet](Creating-an-Instance-For-ECNet)
   * [Spinning Up The Instance](Creating-an-Instance-For-ECNet#spinning-up-the-instance)
