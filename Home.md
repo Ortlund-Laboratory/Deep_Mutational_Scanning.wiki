@@ -6,6 +6,20 @@ This wiki is a collaborative resource for the Ortlund lab. At this point it is a
 
 Use the Navigation Bar to the right for specific sections.
 
+## Summary Points
+
+What follows is a detailed look at most of the processes I implemented to identify the right environment in which to do the work with ECNet. A
+lot of the work was driven by finding the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. 
+
+| Instance Type  | GPU Type                | Number of GPUs |
+| --------------  | ----------------------- | -------------- |
+| `p4d.24xlarge`  | NVIDIA A100 Tensor Core | 8              |
+| `p3.2xlarge`    | NVIDIA V100 Tensor Core  | 1              |
+| `p3.8xlarge`    | NVIDIA V100 Tensor Core  | 4              |
+| `p3.16xlarge`   | NVIDIA V100 Tensor Core  | 8              |
+
+
+
 ## Computational Environment
 
 The examples in the ECNet present as reference architecture for their examples as being the following:
