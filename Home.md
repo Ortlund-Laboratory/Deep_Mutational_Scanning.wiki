@@ -45,6 +45,7 @@ I point all this out because it's too often assumed that GPUs handle the majorit
    - **CPU Role:** Manages overall training loop, coordinating data loading, preprocessing, and weight updates.
    - **GPU Role:** Handles intensive computations during forward and backward passes, improving training speed.
 
+As mentioned above I wanted to find the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. Here are some of the instances I looked at:
 
 ### AWS Instance Types - P family
 
