@@ -1,5 +1,6 @@
 * [Home](Home)
   * [Motivations](Home#motivations)
+  * [Deep Learning Motivations](Home#deep-learning-considerations)
   * [Selected Instance Type](Home#selected-computational-environment)
   * [AWS Quota Issues](Home#aws-quotas)
 * [Creating an AWS Instance for ECNet](Creating-an-Instance-For-ECNet)
