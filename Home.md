@@ -11,6 +11,42 @@ Use the Navigation Bar to the right for specific sections.
 What follows is a detailed look at most of the processes I implemented to identify the right environment in which to do the work with ECNet. A
 lot of the work was driven by finding the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. 
 
+## Deep Learning Considerations
+
+There is a lot to say on this but it's important to note the following. GPUs are helpful if not required for accelerating the most computationally demanding tasks during neural network training, such as matrix multiplications involved in the forward and backward passes. 
+
+CPUs play a supporting role, managing data loading, preprocessing, and the overall training loop, as well as handling less "parallelizable" tasks like weight updates. Efficient communication between the CPU and GPU is essential for optimal training performance.
+
+This is also means that having enough memory to manage the data is important. In the ECNet work it became important to have at least 256GB of RAM to perform predictions although it was possible to chop down the size of any test or holdout data to make it fit into RAM. Training the model required less RAM because the training data wasn't that large. Obviously, this is something that can be managed but experimenting with files sizes and/or batch sizes but for realistic ECNet experiments I needed 256GB.
+
+To better understand the roles of system characteristics in NN training here is some more information. Note I used chatpGPT 
+to better organize this for readability:
+
+1. **Data Loading:**
+   - **CPU Role:** Responsible for reading and loading training data from storage into the system's memory.
+   - **GPU Role:** High memory bandwidth aids in quick data transfer to GPU memory.
+
+2. **Data Preprocessing:**
+   - **CPU Role:** Executes data preprocessing tasks before feeding data into the neural network.
+   - **GPU Role:** Limited involvement; certain preprocessing steps can be parallelized on the GPU.
+
+3. **Model Computation (Forward Pass):**
+   - **CPU Role:** Initiates the forward pass involving matrix multiplications and non-linear activations.
+   - **GPU Role:** Handles bulk of matrix operations, accelerating computation.
+
+4. **Backpropagation (Backward Pass):**
+   - **CPU Role:** Manages backpropagation algorithm, calculates gradients, and updates model weights.
+   - **GPU Role:** Accelerates matrix operations for gradient calculation during backward pass.
+
+5. **Weight Updates:**
+   - **CPU Role:** Orchestrates weight update process based on calculated gradients.
+   - **GPU Role:** Limited involvement; updated weights transferred back to GPU.
+
+6. **Training Loop:**
+   - **CPU Role:** Manages overall training loop, coordinating data loading, preprocessing, and weight updates.
+   - **GPU Role:** Handles intensive computations during forward and backward passes, improving training speed.
+
+
 ### AWS Instance Types - P family
 
 | Instance Type  | GPU Type                | Number of GPUs |
