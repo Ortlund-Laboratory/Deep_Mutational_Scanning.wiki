@@ -13,7 +13,7 @@ lot of the work was driven by finding the most economic AWS instance type for th
 
 ## Deep Learning Considerations
 
-There is a lot to say on this but it's important to note the following. GPUs are helpful if not required for accelerating the most computationally demanding tasks during neural network training, such as matrix multiplications involved in the forward and backward passes. 
+There is a lot to say on this but it's important to note the following. GPUs are helpful, if not required, for accelerating the most computationally demanding tasks during neural network training, such as matrix multiplications involved in the forward and backward passes. 
 
 CPUs play a supporting role, managing data loading, preprocessing, and the overall training loop, as well as handling less "parallelizable" tasks like weight updates. Efficient communication between the CPU and GPU is essential for optimal training performance.
 
