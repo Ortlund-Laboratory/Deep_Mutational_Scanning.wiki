@@ -19,7 +19,7 @@ CPUs play a supporting role, managing data loading, preprocessing, and the overa
 
 This is also means that having enough memory to manage the data is important. In the ECNet work it became important to have at least 256GB of RAM to perform predictions although it was possible to chop down the size of any test or holdout data to make it fit into RAM. Training the model required less RAM because the training data wasn't that large. Obviously, this is something that can be managed but experimenting with files sizes and/or batch sizes but for realistic ECNet experiments I needed 256GB.
 
-I point all this out because it's too often assumed that GPUs handle the majority of work but it's better to consider neural net training as a collaboration between all system components. To this end I summarized some of the "duties" of the CPU and GPU in various phases of the NN process. Note I used chatpGPT to better organize this for readability:
+I point all this out because it's too often assumed that GPUs handle the majority of work but it's better to consider neural net training as a collaboration between all system components. To this end I summarized some of the "duties" of the CPU and GPU in various phases of the NN process. Note I used chatpGPT to better organize this for readability and to create a markdown table:
 
 1. **Data Loading:**
    - **CPU Role:** Responsible for reading and loading training data from storage into the system's memory.
@@ -79,9 +79,9 @@ Ubuntu 18.04
 Nvidia GeForce TITAN X GPU (12GB RAM)
 Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
-One notes that there is a considerable amount of RAM but in my experiments, at least with the example data, this was more than enough. In running the more realistic examples I did run out of RAM but that was likely due to a large test file (close to 9 million rows). In reality the transfer of work over to the GPU works pretty well. 
+One notes that the above is a considerable amount of RAM. In running the more realistic examples I did run out of RAM on the smaller (in terms of RAM) instances but that was due to a large test file which I needed to chop up into files of 50K each. 
 
-I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. I've done this work under my own userid pending a decision from Amazon about a research grant application. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
+I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
 
 Correspondingly, the G instances are on average cheaper than the P instances and it turns out that after some experimentation I'm able to experience relative success using the g3.8xlarge instance as it offers a solid combination of GPUs, RAM and vCPUs. 
 
