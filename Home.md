@@ -19,8 +19,7 @@ CPUs play a supporting role, managing data loading, preprocessing, and the overa
 
 This is also means that having enough memory to manage the data is important. In the ECNet work it became important to have at least 256GB of RAM to perform predictions although it was possible to chop down the size of any test or holdout data to make it fit into RAM. Training the model required less RAM because the training data wasn't that large. Obviously, this is something that can be managed but experimenting with files sizes and/or batch sizes but for realistic ECNet experiments I needed 256GB.
 
-To better understand the roles of system characteristics in NN training here is some more information. Note I used chatpGPT 
-to better organize this for readability:
+I point all this out because it's too often assumed that GPUs handle the majority of work but it's better to consider neural net training as a collaboration between all system components. To this end I summarized some of the "duties" of the CPU and GPU in various phases of the NN process. Note I used chatpGPT to better organize this for readability:
 
 1. **Data Loading:**
    - **CPU Role:** Responsible for reading and loading training data from storage into the system's memory.
