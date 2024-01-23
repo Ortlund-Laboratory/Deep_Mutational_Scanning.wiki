@@ -25,7 +25,7 @@ Using the **p3.8xlarge** with scenario two took 11 minutes to train and 4.7 minu
 
 For the g3.8xlarge ($2.28 / hr) testing one would think that the natural choice would be to use a sequence of scenario 2 based jobs but given you can easily batch up, for example, 2 scenario 1 jobs to run 2 jobs (one for each GPU on the g3.8xlarge instance) at the same time you could then execute 6 per hour.  Actually the scenario 1 approach is more time efficient than scenario 2.  
 
-For the p3.8xlarge which costs $12.24/hr it would be interesting to test scenario 1 since there are 4 available GPUs which means you could grind through 15 jobs per hour.
+For the p3.8xlarge which costs $12.24/hr it would be interesting to test scenario 1 since there are 4 available GPUs which means you could grind through 15 jobs per hour. There is also the added benefit of connected GPUs to enhance the training.
 
 
 
