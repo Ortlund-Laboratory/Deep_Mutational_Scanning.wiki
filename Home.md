@@ -51,6 +51,9 @@ As mentioned above I wanted to find the most economic AWS instance type for the 
 
 If you look at the GPU-enabled AWS Instances it can at first be overwhelming because there seem to be a lot of them. But consider that some of them are now considered to be "older" and are recommended for GPU training for at scale purposes although for basic prototyping, they can be fine. As of the date of this document (01/23/24) there are 40 instances with at least 1 GPU. Let's look at a plot I made that shows how many instances there are within each family that have at least 1 GPU. It's a bit overwhelming:
 
+<p align="center">
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/instances_plot.png" align="center" height="400" width="400" ></a>
+</p>
 
 
 
