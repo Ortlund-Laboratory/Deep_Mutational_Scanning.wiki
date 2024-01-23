@@ -56,9 +56,8 @@ If you look at the GPU-enabled AWS Instances it can at first be overwhelming bec
 </p>
 
 
+The g5 family has 8 different instances that have at least 1 GPU so how would you then select the appropriate one. Well you can make it easier when looking at some AWS presentations such as [this one](https://www.youtube.com/watch?v=4bVrIbgGWEA) which encourages you to use the P instances for training and the G instances for inference. That said I used some of the cheaper instances such as the g3.8xlarge to do the prototyping on the ECNet stuff.
 
-
-So we typically divide the activities between training and inference with the latter being something of a synonym for prediction activities. The former might necessitate one of the more endowed GPU. instances such as the the 
 
 ### AWS Instance Types - P family
 
