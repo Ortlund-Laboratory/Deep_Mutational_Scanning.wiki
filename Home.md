@@ -47,6 +47,16 @@ I point all this out because it's too often assumed that GPUs handle the majorit
 
 As mentioned above I wanted to find the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. Here are some of the instances I looked at:
 
+### Amazon Instances
+
+If you look at the GPU-enabled AWS Instances it can at first be overwhelming because there seem to be a lot of them. But consider that some of them are now considered to be "older" and are recommended for GPU training for at scale purposes although for basic prototyping, they can be fine. As of the date of this document (01/23/24) there are 40 instances with at least 1 GPU. Let's look at a plot I made that shows how many instances there are within each family that have at least 1 GPU. It's a bit overwhelming:
+
+
+
+
+
+So we typically divide the activities between training and inference with the latter being something of a synonym for prediction activities. The former might necessitate one of the more endowed GPU. instances such as the the 
+
 ### AWS Instance Types - P family
 
 | Instance Type  | GPU Type                | Number of GPUs |
