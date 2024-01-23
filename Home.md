@@ -45,7 +45,13 @@ I point all this out because it's too often assumed that GPUs handle the majorit
    - **CPU Role:** Manages overall training loop, coordinating data loading, preprocessing, and weight updates.
    - **GPU Role:** Handles intensive computations during forward and backward passes, improving training speed.
 
-As mentioned above I wanted to find the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. Here are some of the instances I looked at:
+As mentioned above I wanted to find the most economic AWS instance type for the training of the neural net and the subsequent prediction runs. This itself involved experimentation with most of the GPU enabled instances. I also wanted to evaluate the local lab machine which was purchased from Exxact systems. 
+
+### Training Vs Inference and Multi GPU Training
+
+So training models, especially those with large data sources, can easily be done on say the P class machines with inference / predictions being implemented on G class machines. In our case I experimented with the example data from Alasdair which trains pretty quickly. I was also able to do inference on the G class machines. But once we ramp up, I'll make more appropriate decisions. Consider also that the G instances don't use NVLink which is on some of the P instances which can greatly speed up model training. 
+
+Here are some of the considerations I made
 
 ### Amazon Instances
 
@@ -69,7 +75,7 @@ If we throw out the P5 then we can get a more clear picture of how the other ins
 </p>
 
 
-The g5 family has 8 different instances that have at least 1 GPU so how would you then select the appropriate one. Well you can make it easier when looking at some AWS presentations such as [this one](https://www.youtube.com/watch?v=4bVrIbgGWEA) which encourages you to use the P instances for training and the G instances for inference. That said I used some of the cheaper instances such as the g3.8xlarge to do the prototyping on the ECNet stuff.
+The g5 family has 8 different instances that have at least 1 GPU so how would you then select the appropriate one?  Well you can make it easier when looking at some AWS presentations such as [this one](https://www.youtube.com/watch?v=4bVrIbgGWEA) which encourages you to use the P instances for training and the G instances for inference. That said I used some of the cheaper instances such as the g3.8xlarge to do the prototyping on the ECNet stuff.
 
 
 ### AWS Instance Types - P family
@@ -95,7 +101,7 @@ So technically, the "g" instance types in Amazon EC2 are not specifically design
 
 ## Selected Computational Environment
 
-The examples in the ECNet present as reference architecture for their examples as being the following:
+The examples in the ECNet paper present the following reference architecture for their testing examples:
 
 ```
 Python 3.7 
@@ -104,9 +110,10 @@ Ubuntu 18.04
 Nvidia GeForce TITAN X GPU (12GB RAM)
 Intel Xeon E5-2650 v3 CPU (2.30 GHz, 512G RAM)
 ```
+
 One notes that the above is a considerable amount of RAM. In running the more realistic examples I did run out of RAM on the smaller (in terms of RAM) instances but that was due to a large test file which I needed to chop up into files of 50K each. 
 
-I didn't have ready access to a GPU-enabled system so I elected to use AWS for some experimentation. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
+I didn't have ready access to a GPU-enabled system until later in testing so I elected to use AWS for some experimentation. The more relevant GPU instances on Amazon are the G and P instances with the latter having more recent GPUs than the former. 
 
 Correspondingly, the G instances are on average cheaper than the P instances and it turns out that after some experimentation I'm able to experience relative success using the g3.8xlarge instance as it offers a solid combination of GPUs, RAM and vCPUs. 
 
