@@ -56,6 +56,19 @@ If you look at the GPU-enabled AWS Instances it can at first be overwhelming bec
 </p>
 
 
+Let's get some idea of the median cost for family types having at least one GPU. This definitely influences our decision when experimenting. Note that some of the Instance families have only one instance type with at least 1 GPU. For example the p5 is once such case and it clocks in at a whopping $98.00 per hour for Linux use.
+
+<p align="center">
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/median_cost_all.png" align="center"></a>
+</p>
+
+If we throw out the P5 then we can get a more clear picture of how the other instance families stack up in terms of median price.
+
+<p align="center">
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/median_cost_nop5.png" align="center"></a>
+</p>
+
+
 The g5 family has 8 different instances that have at least 1 GPU so how would you then select the appropriate one. Well you can make it easier when looking at some AWS presentations such as [this one](https://www.youtube.com/watch?v=4bVrIbgGWEA) which encourages you to use the P instances for training and the G instances for inference. That said I used some of the cheaper instances such as the g3.8xlarge to do the prototyping on the ECNet stuff.
 
 
