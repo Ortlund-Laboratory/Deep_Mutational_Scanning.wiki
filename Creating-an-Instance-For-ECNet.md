@@ -10,6 +10,9 @@ But on the g3.8xlarge instance I used the Deep Learning AMI GPU TensorFlow 2.12.
  <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/gpu_ami.png" align="center" height="400" width="400" ></a>
 </p>
 
+### Rolling your Own
+
+So it is possible to install, for example, Ubuntu 22.04 LTS and then use upstream NVIDIA drivers as per the [Amazon doc](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/install-nvidia-driver.html) to identify and install the correct public NVIDIA driver. [This video](https://www.youtube.com/watch?v=gEdrvJTWHG4) shows how to do that. This is fine to do but it's also possible to use a DLAMI as I have. It might be overkill but in many cases there are specific AMIs for a specific instance type which ensures you get all possible supporting packages. The bottom line is that you want to be able to run **nvidia-smi** and get something back. Also consider that with ECNet you will be installing your own conda environment so you might not need the system level Cuda and Torch stuff.
 
 
 ## Accessing The Instance 
