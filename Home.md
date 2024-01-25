@@ -65,13 +65,13 @@ If you look at the GPU-enabled AWS Instances it can at first be overwhelming bec
 Let's get some idea of the costs for each instance within each family types having at least one GPU. This definitely influences our decision when experimenting. Note that some of the Instance families have only one instance type with at least 1 GPU. For example the p5 is once such case and it clocks in at a whopping $98.00 per hour for Linux use.
 
 <p align="center">
- <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/mod_gpu_all.png" align="center"></a>
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/instances_all.png" align="center"></a>
 </p>
 
 If we throw out any instances that have greater than $30.00 let's see what's left.
 
 <p align="center">
- <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/mod_gpu_lt30.png" align="center"></a>
+ <a href="url"><img src="https://github.com/steviep42/Deep_Mutational_Scanning/raw/main/images/inst_lt30.png" align="center"></a>
 </p>
 
 
