@@ -6,7 +6,7 @@ Make sure that you select the correct Linux instance for the instance type. For 
 
 Remember that you will be running ECNet inside of conda and that ECNet has its own verified versions of cuda and pytorch. It's important to pick AMIs that specifically mention support for your desired instance type which for me was the g3.8xlarge instance. Once you get it up and running make sure to run **nvidia-smi** to get verification that the system can see the GPU.
 
-All this said, you can install the NVIDIA drivers yourself if you so desire. Whatever you want.
+All this said, you can certainly install the NVIDIA drivers yourself if you so desire. [These AWS docs](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/install-nvidia-driver.html#nvidia-installation-options) contain information on how to do this and it works fine. 
 
 ### Testing Predictions
 
