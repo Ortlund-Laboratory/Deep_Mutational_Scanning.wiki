@@ -18,5 +18,6 @@
   * [Actual Data](Working-Through-an-Actual-Example#actual-data)
   * [Timing](Working-Through-an-Actual-Example#Timing)
   * [Making Predictions](Working-Through-An-Actual-Example#making-predictions)
+* [Tuning](Tuning)
 * [Results and Conclusions](Conclusions)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
