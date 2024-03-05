@@ -1,6 +1,6 @@
 ## Tuning 
 
-All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging. 
+All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging.  So for example, I trained using 500 epochs using a three model ensemble. 
 
 ```
 
