@@ -1,6 +1,22 @@
 ## Tuning 
 
-All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging.  So for example, I trained using 500 epochs using a three model ensemble. 
+All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging.  So for example, I trained using 500 epochs and a three model ensemble. The command line looked like:
+
+```
+#!/bin/bash
+time python scripts/run_example.py \
+    --train run_ECNet_Input/data/ECNet_ML_formatted_mutation_score_FcgR2b_Titration_single.tsv \
+    --fasta run_ECNet_Input/data/Fc_prot.fasta \
+    --split_ratio 0.8 0.1 0.1 \
+    --local_feature run_ECNet_Input/data/example.braw \
+    --output_dir ./output/my_params_singles_training \
+    --save_checkpoint \
+    --save_prediction \
+    --n_ensembles 3 \
+    --epochs 500 
+```
+
+Check out the performance
 
 ```
 
