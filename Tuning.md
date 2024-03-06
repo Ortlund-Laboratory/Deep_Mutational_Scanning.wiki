@@ -16,6 +16,8 @@ time python scripts/run_example.py \
     --epochs 500 
 ```
 
+## Model Tuning 
+
 Check out the performance. 
 ```
 
@@ -43,7 +45,6 @@ Check out the performance.
 So here are the results for 750 epochs with a 3-model ensemble
 
 ```
-
 torchenv) wsp@steves-mbp ECNet % tail -40 training_750_epochs_3_models
   warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
 2024-03-05 14:58:39     Model: 1/3      Epoch: 100/750  Train loss: 0.2789	Val loss: 0.0244	Val corr: 0.1433	Best corr: 0.1586		2.1 s/epoch
@@ -80,8 +81,17 @@ encode:   0%|          | 0/28 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
 2024-03-05 17:42:40     Testing Model 3: Loss: 0.0192   Test corr: 0.406435
 
 2024-03-05 17:42:40     Testing Ensemble Model: Loss: 0.0233	Test corr: 0.449102
+```
 
+## Predictions
 
+This is where things are disappointing I think because of the lack of training data. 
 
-
+```
+2024-03-05 18:19:39	Load pretrained model from output/my_params_singles_training/model_1.pt
+2024-03-05 18:19:39	Load pretrained model from output/my_params_singles_training/model_2.pt
+2024-03-05 18:19:39	Load pretrained model from output/my_params_singles_training/model_3.pt
+encode:   0%|          | 0/40 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchenv/lib/python3.11/site-packages/torch/utils/data/sampler.py:64: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+2024-03-05 18:34:29     Testing Ensemble Model: Loss: 0.2308	Test corr: 0.024935
 ```
