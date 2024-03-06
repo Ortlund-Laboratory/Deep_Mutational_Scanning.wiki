@@ -100,6 +100,10 @@ encode:   0%|          | 0/40 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
 
 The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). 
 
+```
+$ nohup wget -nd http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/pdb70_from_mmcif_2023-12-24.tar.gz &
+```
+
 This is needed by the **hsuite** package that also involves the use of [**CMPREDS**](https://github.com/soedinglab/CCMpred/wiki/FAQ). All of this is described in the Github for [ECNet](https://github.com/luoyunan/ECNet).
 
 To this end I installed CCPREDS on enterprise1. It requires using **cmake** which was there and I got it installed and tested: 
