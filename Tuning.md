@@ -1,6 +1,8 @@
 ## ECNet Tuning and Training
 
-All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging.  So for example, I trained using 500 epochs and a three model ensemble. The command line looked like:
+All the above was basically an attempt at bounding the problem and getting a handle on the various aspects of using ECNet with local data. The defaults for training were pretty basic as were the resulting correlations which hovered somewhere around .20 if that. My goal was to use more epochs and and additional models in the ensemble. 
+
+This turned to get better results with a highest-to-date correlation of 0.45 using Alasdair's data. Note that this does not mean that the it's going to perform as well with the predictions overall but it is encouraging.  So for example, I trained using 500 epochs and a three model ensemble. The command line looked like:
 
 ```
 #!/bin/bash
@@ -18,7 +20,8 @@ time python scripts/run_example.py \
 
 ## Model Tuning 
 
-Check out the performance. 
+So here is some output from my adjustments to the parameters which led to reasonable performance at least for the training and subsequent testing on the the validation and testing data slices that get created as part of the above command line. 
+
 ```
 
 2024-03-05 00:00:02     Model: 1/3      Epoch: 100/500  Train loss: 0.2835	Val loss: 0.0223	Val corr: 0.1357	Best corr: 0.1569		2.3 s/epoch
@@ -85,7 +88,7 @@ encode:   0%|          | 0/28 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
 
 ## Predictions
 
-This is where things are disappointing I think because of the lack of training data. 
+This is where things are disappointing I think because of 1)lack of training data and 2) the use of an example local features file. Note that this is just an idea. 
 
 ```
 2024-03-05 18:19:39	Load pretrained model from output/my_params_singles_training/model_1.pt
@@ -98,7 +101,7 @@ encode:   0%|          | 0/40 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
 
 ## Considerations
 
-The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). 
+The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB70 file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). 
 
 ```
 $ nohup wget -nd http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/pdb70_from_mmcif_2023-12-24.tar.gz &
