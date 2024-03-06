@@ -16,8 +16,7 @@ time python scripts/run_example.py \
     --epochs 500 
 ```
 
-Check out the performance. note ta
-
+Check out the performance. 
 ```
 
 2024-03-05 00:00:02     Model: 1/3      Epoch: 100/500  Train loss: 0.2835	Val loss: 0.0223	Val corr: 0.1357	Best corr: 0.1569		2.3 s/epoch
@@ -39,4 +38,50 @@ Check out the performance. note ta
 2024-03-05 06:42:42     Model: 3/3      Epoch: 500/500  Train loss: 0.0465	Val loss: 0.0175	Val corr: 0.2454	Best corr: 0.2454		2.0 s/epoch
 2024-03-05 06:42:43     Testing Model 3: Loss: 0.0206	Test corr: 0.379067
 2024-03-05 06:42:43     Testing Ensemble Model: Loss: 0.0220	Test corr: 0.452367
+```
+
+So here are the results for 750 epochs with a 3-model ensemble
+
+```
+
+torchenv) wsp@steves-mbp ECNet % tail -40 training_750_epochs_3_models
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+2024-03-05 14:58:39     Model: 1/3      Epoch: 100/750  Train loss: 0.2789	Val loss: 0.0244	Val corr: 0.1433	Best corr: 0.1586		2.1 s/epoch
+2024-03-05 15:11:36     Model: 1/3      Epoch: 200/750  Train loss: 0.2273	Val loss: 0.0254	Val corr: 0.1790	Best corr: 0.1790		2.1 s/epoch
+2024-03-05 15:25:45     Model: 1/3      Epoch: 300/750  Train loss: 0.1617	Val loss: 0.0215	Val corr: 0.1747	Best corr: 0.1790		2.1 s/epoch
+2024-03-05 15:36:10     Model: 1/3      Epoch: 400/750  Train loss: 0.1007	Val loss: 0.0233	Val corr: 0.2692	Best corr: 0.2692		495.5 s/epoch
+2024-03-05 15:38:25     Model: 1/3      Epoch: 500/750  Train loss: 0.0554	Val loss: 0.0197	Val corr: 0.3041	Best corr: 0.3041		2.1 s/epoch
+2024-03-05 15:40:36     Model: 1/3      Epoch: 600/750  Train loss: 0.0324	Val loss: 0.0267	Val corr: 0.3212	Best corr: 0.3212		2.1 s/epoch
+2024-03-05 15:42:47     Model: 1/3      Epoch: 700/750  Train loss: 0.0218	Val loss: 0.0302	Val corr: 0.3078	Best corr: 0.3233		2.1 s/epoch
+encode:   0%|          | 0/4 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchenv/lib/python3.11/site-packages/torch/utils/data/sampler.py:64: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+2024-03-05 15:53:52     Testing Model 1: Loss: 0.0291	Test corr: 0.379684
+
+encode:   0%|          | 0/28 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchenv/lib/python3.11/site-packages/torch/utils/data/sampler.py:64: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+2024-03-05 16:27:41     Model: 2/3      Epoch: 100/750  Train loss: 0.3544	Val loss: 0.0487	Val corr: 0.1001	Best corr: 0.1052		2.0 s/epoch
+2024-03-05 16:35:04     Model: 2/3      Epoch: 200/750  Train loss: 0.2625	Val loss: 0.0269	Val corr: 0.2044	Best corr: 0.2468		2.0 s/epoch
+2024-03-05 16:37:18     Model: 2/3      Epoch: 300/750  Train loss: 0.1805	Val loss: 0.0200	Val corr: 0.2648	Best corr: 0.2648		2.1 s/epoch
+2024-03-05 16:39:31     Model: 2/3      Epoch: 400/750  Train loss: 0.1001	Val loss: 0.0222	Val corr: 0.2612	Best corr: 0.2861		2.0 s/epoch
+2024-03-05 16:43:09     Model: 2/3      Epoch: 500/750  Train loss: 0.0540	Val loss: 0.0203	Val corr: 0.2921	Best corr: 0.2921		2.0 s/epoch
+2024-03-05 17:07:25     Model: 2/3      Epoch: 600/750  Train loss: 0.0295	Val loss: 0.0184	Val corr: 0.3406	Best corr: 0.3406		2.0 s/epoch
+2024-03-05 17:10:12     Model: 2/3      Epoch: 700/750  Train loss: 0.0188	Val loss: 0.0190	Val corr: 0.3978	Best corr: 0.3978		2.0 s/epoch
+2024-03-05 17:11:17     Testing Model 2: Loss: 0.0216   Test corr: 0.396069
+
+encode:   0%|          | 0/28 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchenv/lib/python3.11/site-packages/torch/utils/data/sampler.py:64: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
+2024-03-05 17:28:00     Model: 3/3      Epoch: 100/750  Train loss: 0.3069	Val loss: 0.0281	Val corr: 0.1082	Best corr: 0.1154		2.0 s/epoch
+2024-03-05 17:30:23     Model: 3/3      Epoch: 200/750  Train loss: 0.2129	Val loss: 0.0189	Val corr: 0.2056	Best corr: 0.2056		2.2 s/epoch
+2024-03-05 17:32:44     Model: 3/3      Epoch: 300/750  Train loss: 0.1359	Val loss: 0.0223	Val corr: 0.2002	Best corr: 0.2056		2.3 s/epoch
+2024-03-05 17:35:08     Model: 3/3      Epoch: 400/750  Train loss: 0.0837	Val loss: 0.0232	Val corr: 0.2627	Best corr: 0.2627		2.2 s/epoch
+2024-03-05 17:37:19     Model: 3/3      Epoch: 500/750  Train loss: 0.0431	Val loss: 0.0178	Val corr: 0.2841	Best corr: 0.2841		2.1 s/epoch
+2024-03-05 17:39:29     Model: 3/3      Epoch: 600/750  Train loss: 0.0237	Val loss: 0.0179	Val corr: 0.2727	Best corr: 0.2841		2.0 s/epoch
+2024-03-05 17:41:36     Model: 3/3      Epoch: 700/750  Train loss: 0.0161	Val loss: 0.0227	Val corr: 0.2637	Best corr: 0.2841		2.0 s/epoch
+2024-03-05 17:42:40     Testing Model 3: Loss: 0.0192   Test corr: 0.406435
+
+2024-03-05 17:42:40     Testing Ensemble Model: Loss: 0.0233	Test corr: 0.449102
+
+
+
+
 ```
