@@ -21,5 +21,7 @@
 * [Tuning](Tuning)
   * [ECNet Tuning and Training](Tuning#ecnet-tuning-and-training)
   * [Model Tuning](Tuning#model-tuning)
+  * [Predictions](Tuning#predictions)
+  * [Considerations](Tuning#considerations)
 * [Results and Conclusions](Conclusions)
 * [ECNet on Apple OSX](ECNet-on-Apple-OSX)
