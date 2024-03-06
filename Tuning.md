@@ -16,7 +16,7 @@ time python scripts/run_example.py \
     --epochs 500 
 ```
 
-Check out the performance
+Check out the performance. note ta
 
 ```
 
