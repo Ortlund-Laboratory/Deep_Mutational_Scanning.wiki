@@ -95,3 +95,92 @@ encode:   0%|          | 0/40 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
   warnings.warn("`data_source` argument is not used and will be removed in 2.2.0."
 2024-03-05 18:34:29     Testing Ensemble Model: Loss: 0.2308	Test corr: 0.024935
 ```
+
+## Considerations
+
+The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). 
+
+This is needed by the **hsuite** package that also involves the use of [**CMPREDS**](https://github.com/soedinglab/CCMpred/wiki/FAQ). All of this is described in the Github for [ECNet](https://github.com/luoyunan/ECNet).
+
+To this end I installed CCPREDS on enterprise1. It requires using **cmake** which was there and I got it installed and tested: 
+
+```
+$ cmake -DWITH_CUDA=on .  # likely a default anyway
+
+$ make  # see various messages
+
+$ bin/ccmpred ./example/1atzA.aln 1atzA.mat
+
+ _____ _____ _____               _ 
+|     |     |     |___ ___ ___ _| |
+|   --|   --| | | | . |  _| -_| . |
+|_____|_____|_|_|_|  _|_| |___|___|
+                  |_|              
+
+Found 4 CUDA devices, using device #0: NVIDIA GeForce RTX 3080
+Total GPU RAM:     10,504,699,904
+Free GPU RAM:      10,274,537,472
+Needed GPU RAM:        92,270,072 ✓
+Reweighted 3068 sequences with threshold 0.8 to Beff=1188.7 weight mean=0.387452, min=0.00364964, max=1
+
+Will optimize 2482125 32-bit variables
+
+iter	eval	f(x)    	║x║     	║g║     	step
+1   	1   	171133  	13288.3 	77431024	9.22e-05
+2   	1   	166299  	13289.3 	57531608	7.89e-05
+3   	1   	161416  	13294.5 	47253224	7.95e-05
+4   	1   	156498  	13305.8 	38894632	7.95e-05
+5   	1   	151562  	13325.3 	32370728	8.34e-05
+6   	1   	146599  	13355.2 	27764036	8.95e-05
+7   	1   	141613  	13398   	23548726	9.5e-05
+8   	1   	136634  	13456.5 	19516612	0.000103
+9   	1   	131684  	13535.2 	16155152	0.000118
+10  	1   	126779  	13640.4 	13370251	0.000137
+11  	1   	121932  	13781.2 	11215300	0.000164
+12  	1   	117152  	13970.3 	9476942 	0.000197
+13  	1   	112482  	14225.4 	7463367 	0.000241
+14  	1   	108032  	14578.4 	6056778.5	0.000328
+15  	1   	103939  	15098.8 	5275539 	0.000465
+16  	2   	101804  	15502.8 	4211061 	0.000345
+17  	1   	99875.2 	16009.6 	3754723.5	0.000474
+18  	2   	98848.2 	16358.7 	3076419 	0.000335
+19  	1   	97880.2 	16732.4 	2939413 	0.000419
+20  	1   	97037.7 	17162.7 	2554535 	0.000487
+21  	2   	96587.7 	17441.7 	2256681.8	0.000365
+22  	1   	96166.3 	17704.1 	2081478.2	0.000409
+23  	2   	95908   	17833.8 	1832519.8	0.000242
+24  	1   	95633.6 	17920.6 	1629608.1	0.000218
+25  	1   	95346.2 	17976.5 	1500286.6	0.000204
+26  	1   	95051.1 	18008.6 	1343581.5	0.000188
+27  	1   	94751.5 	18021.5 	1217284.2	0.000182
+28  	1   	94449.7 	18018.8 	1065969 	0.000179
+29  	1   	94149.1 	18002.2 	941025  	0.000187
+30  	1   	93849.4 	17972   	860766.31	0.0002
+31  	1   	93553.2 	17929.2 	731032.38	0.00021
+32  	1   	93265.1 	17872   	648100.25	0.000246
+33  	1   	92988.5 	17797.2 	567372.62	0.00029
+34  	1   	92740.5 	17698.6 	509895.5	0.000368
+35  	2   	92613.8 	17624.4 	423707.72	0.000271
+36  	1   	92509.2 	17529.6 	458999.91	0.000369
+
+Done with status code 0 - Success!
+
+Final fx = 92474.695312
+
+xnorm = 46.7071
+Output can be found in 1atzA.mat
+```
+
+## HHSUITE
+
+So one could use bioconda to install this although I built it from source on enterprise1 since it has all the stuff necessary to do so.
+The following will build **hhsuite** in ~/local and install things into three directores: bin, data, scripts
+
+```
+git clone https://github.com/soedinglab/hh-suite.git
+mkdir -p hh-suite/build && cd hh-suite/build
+cmake -DCMAKE_INSTALL_PREFIX="/home/wsp@Eu.Emory.Edu/local" ..
+make -j 4 && make install
+export PATH="$(pwd)/bin:$(pwd)/scripts:$PATH"
+```
+```
