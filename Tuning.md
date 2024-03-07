@@ -20,7 +20,7 @@ time python scripts/run_example.py \
 
 ## Model Tuning 
 
-So here is some output from my adjustments to the parameters which led to reasonable performance at least for the training and subsequent testing on the the validation and testing data slices that get created as part of the above command line. 
+So here is some output from my adjustments to the parameters which led to reasonable performance at least for the training and subsequent testing on the the validation and testing data slices that get created as part of the above command line. Note that you can scroll to the right to see the Best Correlation values.
 
 ```
 
