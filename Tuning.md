@@ -101,7 +101,7 @@ encode:   0%|          | 0/40 [00:00<?, ?it/s]/Users/wsp/miniconda3/envs/torchen
 
 ## Considerations
 
-The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB70 file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). 
+The lack of solid correlations could be related to the use of an example.braw file. It might be reasonable to generate a new local feature file. To this end I've been experimenting with getting the PDB70 file from [here](http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/) which is around 20GB gzipped (and 59GB unzipped). Note that I haven't generated the new file just yet. It appears that this will likely take a while to execute.
 
 ```
 $ nohup wget -nd http://ftp.tuebingen.mpg.de/pub/protevo/toolkit/databases/hhsuite_dbs/pdb70_from_mmcif_2023-12-24.tar.gz &
